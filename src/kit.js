@@ -74,7 +74,7 @@ export async function buildLevel(terrain) {
     const [x, z] = item.at;
     const ground = terrain.heightAt(x, z);
     const y = item.alt !== undefined ? terrain.baseLevel + item.alt : ground + (item.y ?? 0);
-    const scale = [item.scale ?? 4].flat();
+    const scale = [item.scale ?? 5].flat();
     const object = await loadModel(item.model);
     object.position.set(x, y, z);
     object.rotation.y = THREE.MathUtils.degToRad(item.rot ?? 0);
