@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snaut: a little moon walk</title>
+  <meta name="description" content="A remixable low-gravity three.js walker starring Snaut the astronaut.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <!-- No build step: the browser resolves "three" straight to the copy in /vendor. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="view" aria-label="3D view of Snaut on the moon"></canvas>
+
+  <div id="loading" role="status">
+    <h1>Snaut</h1>
+    <p id="loading-text">Preparing the moon…</p>
+    <div class="bar"><i id="loading-bar"></i></div>
+  </div>
+
+  <aside id="help">
+    <button id="help-toggle" aria-expanded="true" aria-controls="help-list">Controls</button>
+    <dl id="help-list">
+      <div><dt>W A S D</dt><dd>Walk</dd></div>
+      <div><dt>Shift</dt><dd>Run</dd></div>
+      <div><dt>Space</dt><dd>Jump (hold for higher)</dd></div>
+      <div><dt>F</dt><dd>Cheer</dd></div>
+      <div><dt>E</dt><dd>Sit or stand</dd></div>
+      <div><dt>C</dt><dd>Call home</dd></div>
+      <div><dt>Drag, wheel</dt><dd>Look, zoom</dd></div>
+      <div><dt>R</dt><dd>Back to base</dd></div>
+    </dl>
+  </aside>
+
+  <div id="prompt" hidden></div>
+  <div id="toast" role="status"></div>
+
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <div id="buttons">
+      <button data-action="interact">Sit</button>
+      <button data-action="cheer">Cheer</button>
+      <button data-action="jump" class="big">Jump</button>
+    </div>
+  </div>
+
+  <script>
+    // Browsers block modules on file:// pages, so say so instead of loading forever.
+    if (location.protocol === 'file:') {
+      document.getElementById('loading-text').textContent =
+        'This needs a small web server. In this folder run "python3 -m http.server", then open http://localhost:8000';
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
