@@ -39,6 +39,8 @@ along with its imports.
   `solid: false` in the level or handle its collision yourself.
 - **Platform tops are recessed.** You stand `0.05 × scale` above `alt`. Put furniture at that height.
 - **Animation clips contain travel** (`Leap_of_Faith` climbs 14 m). `prepareClip()` strips it; physics does the moving.
+- **Sizes that suit Snaut:** chairs 4, buildings and barrels 5 (the default), rover 9. Kit models are about 1 unit tall,
+  so check anything new next to him.
 - **Loose textures** for Snaut need `flipY = false`.
 - **Highest jump** is `jumpSpeed² / (2 × gravity)`, about 4.4 m. Keep ledges under 3 m apart in height.
 - **The ground fades into the skybox** between `fadeStart` and `fadeEnd`, in a shader patch in `terrain.js`.

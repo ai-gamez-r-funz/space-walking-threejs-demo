@@ -6,7 +6,7 @@
 //   alt    use instead of y: a fixed height above base level, for platforms
 //          (platform tops are recessed: you stand 0.05 x scale above alt)
 //   rot    degrees around the vertical axis
-//   scale  number or [x, y, z] (default 4, which suits Snaut)
+//   scale  number or [x, y, z] (default 5; chairs suit him at 4)
 //   legs   true = add a pillar down to the ground
 //   solid  false = Snaut can walk through it
 //   seat   true = Snaut can sit on it
@@ -35,28 +35,28 @@ export const TERRAIN = {
 
 export const LEVEL = [
   // --- Base ---
-  { model: 'hangar_largeA', at: [4, -15], rot: 0 },
-  { model: 'hangar_roundGlass', at: [17, -9], rot: 20, scale: 3 },
+  { model: 'hangar_largeA', at: [4, -16], rot: 0 },
+  { model: 'hangar_roundGlass', at: [18, -9], rot: 20, scale: 4 },
+  { model: 'corridor', at: [-1, 16], rot: 90 },
   { model: 'corridor_window', at: [4, 16], rot: 90 },
-  { model: 'corridor', at: [0, 16], rot: 90 },
-  { model: 'corridor', at: [8, 16], rot: 90 },
-  { model: 'machine_generatorLarge', at: [17, 4], rot: -60 },
-  { model: 'machine_wireless', at: [13, 12], rot: 30 },
-  { model: 'satelliteDish_large', at: [-7, 19], rot: 200, scale: 6 },
-  { model: 'barrels', at: [-2.5, -9.5], rot: 15 },
-  { model: 'barrel', at: [-4.5, -8.5] },
-  { model: 'rover', at: [-9, 9], rot: 130, scale: 6 },
+  { model: 'corridor', at: [9, 16], rot: 90 },
+  { model: 'machine_generatorLarge', at: [18, 4], rot: -60 },
+  { model: 'machine_wireless', at: [15, 11], rot: 30 },
+  { model: 'satelliteDish_large', at: [-9, 20], rot: 200, scale: 7.5 },
+  { model: 'barrels', at: [-3.5, -10], rot: 15 },
+  { model: 'barrel', at: [-6, -8.5] },
+  { model: 'rover', at: [-8, 11.5], rot: 130, scale: 9 },
 
   // A rocket, stacked from parts
-  { model: 'rocket_baseA', at: [22, -26], scale: 4 },
-  { model: 'rocket_fuelA', at: [22, -26], y: 6.4, scale: 4 },
-  { model: 'rocket_sidesA', at: [22, -26], y: 8.4, scale: 4 },
-  { model: 'rocket_topB', at: [22, -26], y: 12.4, scale: 4 },
+  { model: 'rocket_baseA', at: [22, -27] },
+  { model: 'rocket_fuelA', at: [22, -27], y: 8 },
+  { model: 'rocket_sidesA', at: [22, -27], y: 10.5 },
+  { model: 'rocket_topB', at: [22, -27], y: 15.5 },
 
   // Front-row seats for the nebula
-  { model: 'platform_large', at: [-13, 4], rot: 0, scale: 3 },
-  { model: 'desk_chairArms', at: [-13, 2.6], y: 0.15, rot: -90, scale: 2.3, seat: true },
-  { model: 'desk_chairArms', at: [-13, 5.4], y: 0.15, rot: -90, scale: 2.3, seat: true },
+  { model: 'platform_large', at: [-13, 4], rot: 0, scale: 3.5 },
+  { model: 'desk_chairArms', at: [-13, 2.4], y: 0.175, rot: -90, scale: 4, seat: true },
+  { model: 'desk_chairArms', at: [-13, 5.6], y: 0.175, rot: -90, scale: 4, seat: true },
 
   // --- The climb: hop from ledge to ledge, then leap into the big crater ---
   { model: 'rock_largeA', at: [-14, -9], rot: 40, scale: 5 },
@@ -67,12 +67,12 @@ export const LEVEL = [
   { model: 'platform_small', at: [-29, -26], alt: 12.4, legs: true, scale: 4 },
   { model: 'platform_large', at: [-36, -21], alt: 14.8, legs: true, scale: 4 },
   { model: 'platform_long', at: [-43.4, -21], alt: 14.8, scale: [4, 4, 2] },     // diving board
-  { model: 'desk_chairStool', at: [-34, -22.4], alt: 15, rot: -90, scale: 2.3, seat: true },
+  { model: 'desk_chairStool', at: [-34, -22.4], alt: 15, rot: -90, scale: 4, seat: true },
 
   // --- Out on the surface ---
-  { model: 'satelliteDish_detailed', at: [46, -48], rot: 210, scale: 6 },          // hill summit
-  { model: 'desk_chair', at: [41.5, -44], rot: -90, scale: 2.3, seat: true },
-  { model: 'craft_miner', at: [-22, 50], rot: 35, scale: 4, y: -0.2 },            // crash site
+  { model: 'satelliteDish_detailed', at: [46.5, -48.5], rot: 210, scale: 7.5 },          // hill summit
+  { model: 'desk_chair', at: [41.5, -44], rot: -90, scale: 4, seat: true },
+  { model: 'craft_miner', at: [-22, 50], rot: 35, scale: 5.5, y: -0.2 },            // crash site
   { model: 'barrel', at: [-17, 46], rot: 10 },
   { model: 'gate_complex', at: [2, -58], rot: 0, scale: 7 },
   { model: 'rock_crystalsLargeA', at: [53, 27], rot: 80, scale: 6, y: -0.2 },
